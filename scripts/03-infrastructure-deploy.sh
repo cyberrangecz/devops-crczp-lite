@@ -15,7 +15,7 @@ DNS1="${DNS1:-1.1.1.1}"
 DNS2="${DNS2:-1.0.0.1}"
 
 # Versions (default kept in sync with Vagrantfile)
-TF_DEPLOYMENT_VERSION="${TF_DEPLOYMENT_VERSION:-v1.4.0}"
+TF_DEPLOYMENT_VERSION="${TF_DEPLOYMENT_VERSION:-v3.0.0}"
 
 # Paths
 REPO_PATH="/root/devops-tf-deployment"
