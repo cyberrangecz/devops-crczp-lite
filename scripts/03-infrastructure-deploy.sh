@@ -33,15 +33,16 @@ setup_application_credentials() {
     # Check if demo application credential already exists
     if openstack application credential show demo > /dev/null 2>&1; then
         log "Using existing application credential"
-        export OS_APPLICATION_CREDENTIAL_ID=$(openstack application credential show demo -f json | jq -r '.id')
+        OS_APPLICATION_CREDENTIAL_ID=$(openstack application credential show demo -f json | jq -er '.ID // .id')
     else
         log "Creating new application credential"
-        export OS_APPLICATION_CREDENTIAL_ID=$(openstack application credential create \
+        OS_APPLICATION_CREDENTIAL_ID=$(openstack application credential create \
             --unrestricted \
             --role admin \
             --secret password \
-            demo -f json | jq -r '.id')
+            demo -f json | jq -er '.ID // .id')
     fi
+    export OS_APPLICATION_CREDENTIAL_ID
 
     # Set up credential environment
     export OS_AUTH_TYPE=v3applicationcredential
