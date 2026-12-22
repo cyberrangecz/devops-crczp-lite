@@ -27,7 +27,7 @@ docker run -it --rm \
   vagrant up
 ```
 
-The important versions (Vagrant box, OpenStack release, ansible-core, and the `devops-tf-deployment` tag) are defined in one block at the top of the `Vagrantfile`. Edit them there, or override any of them per run via the matching environment variable, e.g. `OPENSTACK_RELEASE=2025.1 vagrant up`.
+The important versions (Vagrant box, OpenStack release, ansible-core, and the `devops-tf-deployment` tag) are defined in one block at the top of the `Vagrantfile`. Edit them there, or override any of them per run via the matching environment variable, e.g. `TF_DEPLOYMENT_VERSION=master vagrant up`.
 
 The URL of the CyberRangeCZ Platform portal is shown at the end of the provisioning. In case of deployment on your desktop, you can access the URL directly.
 

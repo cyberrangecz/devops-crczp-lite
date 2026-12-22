@@ -10,8 +10,8 @@ ram = ENV["RAM"] || 45056
 # Component versions — set important versions here
 box                   = ENV["BOX"]                   || "bento/ubuntu-24.04"
 box_version           = ENV["BOX_VERSION"]           || "202508.03.0"
-openstack_release     = ENV["OPENSTACK_RELEASE"]     || "2025.1"
-ansible_core_version  = ENV["ANSIBLE_CORE_VERSION"]  || ">=2.17,<2.18.99"
+openstack_release     = ENV["OPENSTACK_RELEASE"]     || "2026.2"
+ansible_core_version  = ENV["ANSIBLE_CORE_VERSION"]  || ">=2.20,<2.22"
 tf_deployment_version = ENV["TF_DEPLOYMENT_VERSION"] || "v3.0.0"
 
 Vagrant.configure(2) do |config|

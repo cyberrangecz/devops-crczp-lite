@@ -11,8 +11,8 @@ setup_error_handling
 log "Starting OpenStack deployment..."
 
 # Versions (defaults kept in sync with Vagrantfile)
-OPENSTACK_RELEASE="${OPENSTACK_RELEASE:-2025.1}"
-ANSIBLE_CORE_VERSION="${ANSIBLE_CORE_VERSION:->=2.17,<2.18.99}"
+OPENSTACK_RELEASE="${OPENSTACK_RELEASE:-2026.2}"
+ANSIBLE_CORE_VERSION="${ANSIBLE_CORE_VERSION:->=2.20,<2.22}"
 
 # Python virtual environment path
 VENV_PATH="/root/kolla-ansible-venv"
@@ -102,7 +102,9 @@ configure_globals() {
         "network_interface: \"eth1\""
         "kolla_base_distro: \"ubuntu\""
         "kolla_install_type: \"source\""
-        "enable_heat: \"no\""
+        "enable_heat: false"
+        # Lets the prechecks accept the public quay.io/openstack.kolla images
+        "kolla_test_images: true"
         "kolla_internal_vip_address: \"10.1.2.9\""
         "neutron_external_interface: \"eth2\""
     )
